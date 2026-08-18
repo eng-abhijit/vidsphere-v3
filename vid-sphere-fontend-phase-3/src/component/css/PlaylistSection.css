@@ -1,0 +1,66 @@
+/* PlaylistSection.css
+   NOTE: PlaylistSection.js intentionally reuses the same cps-* classes
+   as CreatePlaylist.css (playlist-section, playlist-grid, playlist-card,
+   thumbnail-wrapper, overlay, info, title-text, desc, modal-overlay,
+   modal-wide, video-list, video-item, video-thumb, video-info,
+   close-modal-btn, etc.) so both stay visually consistent. Only classes
+   unique to this read-only view are defined here. */
+
+.cps-no-playlist {
+  text-align: center;
+  color: var(--vs-text-dim, #aaa);
+  background: var(--vs-surface, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.07));
+  border-radius: var(--vs-radius-lg, 14px);
+  padding: 48px 20px;
+  margin: 4px;
+}
+
+.cps-playlist-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cps-updated {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--vs-text-faint, #777);
+}
+
+.cps-modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--vs-text-dim, #aaa);
+  margin: 8px 0 4px;
+}
+
+.cps-empty-msg {
+  color: var(--vs-text-dim, #aaa);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.cps-video-index {
+  width: 24px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--vs-text-faint, #777);
+  font-weight: 600;
+}
+
+.cps-video-title {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  color: var(--vs-text, #fff);
+}
+
+.cps-video-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--vs-text-dim, #aaa);
+}

@@ -1,0 +1,379 @@
+/* All classes prefixed with cps- */
+.cps-playlist-section {
+    padding: 28px 32px;
+    color: var(--vs-text, #fff);
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.cps-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 0 4px;
+}
+
+.cps-title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.cps-create-btn {
+    background: var(--vs-gradient, linear-gradient(135deg, #a259ff, #22c55e));
+    color: #0b0b0b;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--vs-transition, all 0.2s ease);
+    white-space: nowrap;
+}
+
+.cps-create-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(162, 89, 255, 0.3);
+}
+
+.cps-playlist-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.cps-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--vs-text-dim, #aaa);
+    background: var(--vs-surface, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.07));
+    border-radius: var(--vs-radius-lg, 14px);
+    padding: 48px 20px;
+    margin: 4px;
+}
+
+.cps-playlist-card {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    cursor: pointer;
+    transition: var(--vs-transition, all 0.2s ease);
+    border-radius: var(--vs-radius-md, 12px);
+    padding: 8px;
+    background: var(--vs-surface, rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.06));
+    flex: 1 1 420px;
+    max-width: 560px;
+    box-sizing: border-box;
+}
+
+.cps-playlist-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(162, 89, 255, 0.3);
+}
+
+.cps-skeleton-card {
+    cursor: default;
+    pointer-events: none;
+}
+
+.cps-thumbnail-wrapper {
+    position: relative;
+    flex: 0 0 200px;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--vs-radius-sm, 8px);
+    overflow: hidden;
+    background: var(--vs-surface-2, #1c1c1e);
+}
+
+.cps-thumbnail-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.2s;
+}
+
+.cps-playlist-card:hover .cps-thumbnail-wrapper img {
+    filter: brightness(0.85);
+}
+
+.cps-overlay {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.cps-videos,
+.cps-meta {
+    color: white;
+}
+
+.cps-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.cps-title-text {
+    margin: 0 0 4px 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--vs-text, #fff);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cps-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--vs-text-dim, #aaa);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cps-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.cps-playlist-card:hover .cps-actions {
+    opacity: 1;
+}
+
+.cps-edit-btn,
+.cps-delete-btn {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.14));
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--vs-transition, all 0.2s ease);
+}
+
+.cps-edit-btn:hover {
+    border-color: var(--vs-purple, #a259ff);
+    background: rgba(162, 89, 255, 0.2);
+}
+
+.cps-delete-btn:hover {
+    border-color: var(--vs-danger, #ef4444);
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* Modal Styles */
+.cps-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.cps-modal,
+.cps-modal-wide {
+    background: var(--vs-card-bg-solid, #16161a);
+    border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.08));
+    padding: 32px;
+    border-radius: var(--vs-radius-lg, 16px);
+    width: 90%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.cps-modal-wide {
+    max-width: 760px;
+}
+
+.cps-modal h3,
+.cps-modal-title {
+    margin-top: 0;
+    font-weight: 700;
+}
+
+.cps-modal-desc {
+    color: var(--vs-text-dim, #aaa);
+    font-size: 0.9rem;
+    margin-top: -8px;
+}
+
+.cps-input,
+.cps-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.1));
+    color: var(--vs-text, white);
+    border-radius: var(--vs-radius-sm, 8px);
+    font-family: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    transition: var(--vs-transition, all 0.2s ease);
+}
+
+.cps-input:focus,
+.cps-textarea:focus {
+    outline: none;
+    border-color: var(--vs-purple, #a259ff);
+    box-shadow: 0 0 0 3px rgba(162, 89, 255, 0.18);
+}
+
+.cps-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.cps-cancel-btn,
+.cps-submit-btn,
+.cps-close-modal-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: inherit;
+    font-size: 0.88rem;
+    transition: var(--vs-transition, all 0.2s ease);
+}
+
+.cps-submit-btn {
+    background: var(--vs-gradient, linear-gradient(135deg, #a259ff, #22c55e));
+    color: #0b0b0b;
+}
+.cps-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(162, 89, 255, 0.3);
+}
+
+.cps-cancel-btn,
+.cps-close-modal-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.1));
+    color: var(--vs-text, white);
+}
+.cps-cancel-btn:hover,
+.cps-close-modal-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.cps-video-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cps-video-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.06));
+    border-radius: var(--vs-radius-sm, 8px);
+}
+
+.cps-video-thumb {
+    width: 110px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.cps-video-info h4 {
+    margin: 0 0 4px;
+    font-size: 0.92rem;
+}
+.cps-video-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--vs-text-dim, #aaa);
+}
+
+.cps-remove-video-btn {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ff9c93;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--vs-transition, all 0.2s ease);
+}
+.cps-remove-video-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+}
+
+@media (max-width: 768px) {
+    .cps-playlist-section {
+        padding: 20px 16px;
+    }
+
+    .cps-playlist-card {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    .cps-thumbnail-wrapper {
+        flex: 0 0 140px;
+    }
+
+    .cps-actions {
+        opacity: 1;
+    }
+}

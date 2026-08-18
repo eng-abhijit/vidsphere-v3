@@ -1,0 +1,16 @@
+/* App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--vs-bg, #0f0f0f);
+  color: var(--vs-text, white);
+  overflow: hidden;
+}
+
+.app-body {
+  display: flex;
+  flex-grow: 1;
+  height: calc(100vh - var(--vs-header-h, 64px));
+  overflow: hidden;
+}

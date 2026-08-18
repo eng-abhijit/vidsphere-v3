@@ -1,0 +1,3 @@
+/* Page-specific tweaks for RegistrationPage. Shared glassmorphism
+   auth styles (card, inputs, buttons, OTP boxes, timer, dots) live
+   in AuthShared.css so LoginPage and RegistrationPage stay in sync. */

@@ -1,0 +1,332 @@
+/* SubscribedChannel.css */
+.subc-container {
+  flex-grow: 1;
+  padding: 28px 32px;
+  background-color: var(--vs-bg, #0f0f0f);
+  overflow-y: auto;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--vs-text, #fff);
+}
+
+.subc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.subc-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px 0;
+}
+.subc-count {
+  color: var(--vs-text-dim, #aaa);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* ---------- Tabs ---------- */
+.subc-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--vs-surface, #161616);
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.07));
+  border-radius: 9999px;
+  padding: 5px;
+  margin-bottom: 24px;
+  width: fit-content;
+}
+
+.subc-tab {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: inherit;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  color: var(--vs-text-dim, #bbb);
+  white-space: nowrap;
+  transition: var(--vs-transition, all 0.2s ease);
+}
+.subc-tab:hover {
+  color: var(--vs-text, #fff);
+  background: rgba(255, 255, 255, 0.05);
+}
+.subc-tab.active {
+  color: #0b0b0b;
+  font-weight: 700;
+  background: var(--vs-gradient, linear-gradient(135deg, #a259ff, #22c55e));
+}
+
+/* ---------- Search ---------- */
+.subc-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.1));
+  border-radius: 9999px;
+  padding: 10px 16px;
+  max-width: 360px;
+  margin-bottom: 20px;
+  color: var(--vs-text-faint, #888);
+  transition: var(--vs-transition, all 0.2s ease);
+}
+.subc-search-wrap:focus-within {
+  border-color: var(--vs-purple, #a259ff);
+  box-shadow: 0 0 0 3px rgba(162, 89, 255, 0.18);
+}
+.subc-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--vs-text, #fff);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+.subc-search-input::placeholder {
+  color: var(--vs-text-faint, #888);
+}
+
+/* ---------- Channel grid ---------- */
+.subc-channel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.subc-channel-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--vs-surface, #161616);
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.07));
+  border-radius: var(--vs-radius-md, 12px);
+  padding: 16px;
+  transition: var(--vs-transition, all 0.2s ease);
+  flex: 1 1 300px;
+  max-width: 420px;
+  box-sizing: border-box;
+}
+
+.subc-channel-card:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(162, 89, 255, 0.3);
+}
+
+.subc-channel-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.subc-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--vs-border, rgba(255, 255, 255, 0.1));
+}
+
+.subc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.subc-username {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.subc-stats {
+  font-size: 0.78rem;
+  color: var(--vs-text-dim, #aaa);
+  display: flex;
+  gap: 6px;
+}
+
+.subc-unsubscribe-btn {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.1));
+  color: var(--vs-text, white);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.8rem;
+  font-family: inherit;
+  flex-shrink: 0;
+  transition: var(--vs-transition, all 0.2s ease);
+}
+
+.subc-unsubscribe-btn:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ff9c93;
+}
+
+/* ---------- Latest videos grid ---------- */
+.subc-video-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.subc-video-card {
+  display: flex;
+  flex-direction: column;
+  color: var(--vs-text, #fff);
+}
+
+.subc-video-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.subc-video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--vs-radius-sm, 8px);
+  overflow: hidden;
+  background: var(--vs-surface, #222);
+}
+.subc-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.subc-video-length {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.subc-video-title {
+  font-weight: 600;
+  font-size: 0.96rem;
+  margin: 10px 0 0;
+  line-height: 1.3;
+  color: var(--vs-text, #fff);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.subc-video-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  text-decoration: none;
+}
+.subc-video-channel-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.subc-video-channel-name {
+  font-size: 0.82rem;
+  color: var(--vs-text-dim, #aaa);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subc-video-meta {
+  font-size: 0.8rem;
+  color: var(--vs-text-faint, #888);
+  margin: 2px 0 0;
+}
+
+/* ---------- states ---------- */
+.subc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--vs-text-dim, #aaa);
+  background: var(--vs-surface, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.07));
+  border-radius: var(--vs-radius-lg, 14px);
+  padding: 56px 20px;
+}
+
+.subc-discover-btn {
+  margin-top: 6px;
+  display: inline-flex;
+  background: var(--vs-gradient, linear-gradient(135deg, #a259ff, #22c55e));
+  color: #0b0b0b;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: var(--vs-transition, all 0.2s ease);
+}
+.subc-discover-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(162, 89, 255, 0.3);
+}
+
+.subc-no-more {
+  text-align: center;
+  color: var(--vs-text-faint, #888);
+  font-size: 0.9rem;
+  padding: 24px;
+}
+
+.subc-scroll-sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.subc-error {
+  text-align: center;
+  padding: 24px 20px;
+  color: #ff9c93;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--vs-radius-md, 12px);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .subc-container {
+    padding: 20px 16px;
+  }
+  .subc-channel-card {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,530 @@
+/* ============================================================= */
+/*  AuthShared.css - shared premium glassmorphism auth UI system */
+/*  Used by LoginPage.js and RegistrationPage.js                 */
+/* ============================================================= */
+
+:root {
+  --vs-bg: #0f0f0f;
+  --vs-card-bg: rgba(24, 24, 24, 0.72);
+  --vs-card-bg-solid: #16161a;
+  --vs-border: rgba(255, 255, 255, 0.08);
+  --vs-purple: #a259ff;
+  --vs-green: #22c55e;
+  --vs-gradient: linear-gradient(135deg, #a259ff 0%, #22c55e 100%);
+  --vs-text: #f5f5f7;
+  --vs-text-dim: #9a9aa2;
+  --vs-danger: #ef4444;
+  --vs-danger-bg: rgba(239, 68, 68, 0.12);
+  --vs-success-bg: rgba(34, 197, 94, 0.12);
+  --vs-radius: 18px;
+  --vs-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vs-auth-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  background: var(--vs-bg);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--vs-text);
+  overflow: hidden;
+}
+
+/* soft ambient glows in the background */
+.vs-auth-page::before,
+.vs-auth-page::after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.22;
+  z-index: 0;
+  pointer-events: none;
+}
+.vs-auth-page::before {
+  background: var(--vs-purple);
+  top: -160px;
+  left: -120px;
+}
+.vs-auth-page::after {
+  background: var(--vs-green);
+  bottom: -160px;
+  right: -120px;
+}
+
+.vs-auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 32px;
+  background: var(--vs-card-bg);
+  border: 1px solid var(--vs-border);
+  border-radius: var(--vs-radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.vs-auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--vs-gradient);
+}
+
+/* ---------------- logo & header ---------------- */
+.vs-auth-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.vs-auth-logo img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+.vs-auth-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 4px 0 2px;
+  text-align: center;
+}
+.vs-auth-subtitle {
+  font-size: 0.88rem;
+  color: var(--vs-text-dim);
+  text-align: center;
+  margin: 0 0 22px;
+}
+
+/* ---------------- step progress dots ---------------- */
+.vs-step-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.vs-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  transition: var(--vs-transition);
+  position: relative;
+}
+.vs-step-dot.done {
+  background: var(--vs-gradient);
+}
+.vs-step-dot.active {
+  width: 26px;
+  border-radius: 6px;
+  background: var(--vs-gradient);
+  box-shadow: 0 0 0 4px rgba(162, 89, 255, 0.18);
+  animation: vsPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes vsPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(162, 89, 255, 0.18); }
+  50% { box-shadow: 0 0 0 7px rgba(162, 89, 255, 0.08); }
+}
+
+/* ---------------- slide transitions between steps ---------------- */
+.vs-step-panel {
+  animation: vsSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes vsSlideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------------- form fields ---------------- */
+.vs-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+.vs-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: var(--vs-text);
+}
+.vs-required {
+  color: var(--vs-purple);
+  margin-left: 3px;
+}
+.vs-field input[type="text"],
+.vs-field input[type="email"],
+.vs-field input[type="password"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--vs-border);
+  border-radius: 10px;
+  color: var(--vs-text);
+  font-family: inherit;
+  font-size: 0.98rem;
+  padding: 13px 14px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: var(--vs-transition);
+}
+.vs-field input::placeholder {
+  color: #6f6f78;
+}
+.vs-field input:focus {
+  outline: none;
+  border-color: var(--vs-purple);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(162, 89, 255, 0.2);
+}
+.vs-input-error {
+  border-color: var(--vs-danger) !important;
+}
+.vs-input-error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+.vs-error-msg {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: var(--vs-danger);
+}
+
+/* ---------------- buttons ---------------- */
+.vs-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  background: var(--vs-gradient);
+  background-size: 160% 160%;
+  border: none;
+  color: #0b0b0b;
+  font-weight: 700;
+  font-size: 1.02rem;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--vs-transition);
+  margin-top: 6px;
+}
+.vs-btn-primary:hover:not(:disabled) {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(162, 89, 255, 0.3);
+}
+.vs-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+.vs-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vs-btn-ghost {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--vs-border);
+  color: var(--vs-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--vs-transition);
+  margin-top: 10px;
+}
+.vs-btn-ghost:hover:not(:disabled) {
+  border-color: var(--vs-purple);
+  background: rgba(162, 89, 255, 0.08);
+}
+.vs-btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vs-link-btn {
+  background: none;
+  border: none;
+  color: var(--vs-purple);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--vs-transition);
+}
+.vs-link-btn:hover:not(:disabled) {
+  color: var(--vs-green);
+  text-decoration: underline;
+}
+.vs-link-btn:disabled {
+  color: var(--vs-text-dim);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.vs-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px 0 14px;
+  font-size: 0.85rem;
+}
+
+.vs-center-text {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--vs-text-dim);
+  margin-top: 16px;
+}
+
+/* ---------------- spinner ---------------- */
+.vs-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(11, 11, 11, 0.25);
+  border-top-color: #0b0b0b;
+  animation: vsSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+.vs-spinner-light {
+  border: 2.5px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--vs-purple);
+}
+@keyframes vsSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------- toast message ---------------- */
+.vs-message {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+  animation: vsFadeIn 0.35s ease-out;
+  border: 1px solid transparent;
+}
+.vs-message-success {
+  background: var(--vs-success-bg);
+  color: #6ee7a0;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+.vs-message-error {
+  background: var(--vs-danger-bg);
+  color: #ff9c93;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+@keyframes vsFadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- OTP boxes ---------------- */
+.vs-otp-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.vs-otp-hint {
+  font-size: 0.82rem;
+  color: var(--vs-text-dim);
+  text-align: center;
+  margin: 0 0 16px;
+}
+.vs-otp-hint strong {
+  color: var(--vs-text);
+}
+.vs-otp-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.vs-otp-box {
+  width: 46px;
+  height: 54px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--vs-text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--vs-border);
+  border-radius: 10px;
+  transition: var(--vs-transition);
+  font-family: inherit;
+}
+.vs-otp-box:focus {
+  outline: none;
+  border-color: var(--vs-purple);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(162, 89, 255, 0.2);
+}
+.vs-otp-row-error .vs-otp-box {
+  border-color: var(--vs-danger);
+}
+
+/* ---------------- circular countdown timer ---------------- */
+.vs-timer-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0 20px;
+}
+.vs-timer-ring {
+  --pct: 100;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: conic-gradient(
+    var(--vs-green) calc(var(--pct) * 1%),
+    rgba(255, 255, 255, 0.08) 0
+  );
+  transition: background 0.9s linear;
+}
+.vs-timer-ring.vs-timer-danger {
+  background: conic-gradient(
+    var(--vs-danger) calc(var(--pct) * 1%),
+    rgba(255, 255, 255, 0.08) 0
+  );
+}
+.vs-timer-ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: var(--vs-card-bg-solid);
+  border-radius: 50%;
+}
+.vs-timer-ring span {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.98rem;
+}
+.vs-timer-ring.vs-timer-danger span {
+  color: #ff9c93;
+}
+.vs-timer-caption {
+  font-size: 0.78rem;
+  color: var(--vs-text-dim);
+}
+
+/* ---------------- file upload / avatar preview ---------------- */
+.vs-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.vs-upload-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--vs-border);
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+}
+.vs-upload-preview.vs-cover-preview {
+  border-radius: 10px;
+  width: 96px;
+  height: 56px;
+}
+.vs-upload-placeholder {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px dashed var(--vs-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vs-text-dim);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.03);
+}
+.vs-upload-placeholder.vs-cover-preview {
+  border-radius: 10px;
+  width: 96px;
+  height: 56px;
+  font-size: 1.1rem;
+}
+.vs-upload-btn-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.vs-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--vs-border);
+  color: var(--vs-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--vs-transition);
+}
+.vs-upload-btn:hover {
+  border-color: var(--vs-purple);
+  background: rgba(162, 89, 255, 0.08);
+}
+.vs-upload-btn input[type="file"] {
+  display: none;
+}
+.vs-upload-filename {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--vs-text-dim);
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 480px) {
+  .vs-auth-card {
+    padding: 28px 20px;
+    border-radius: 14px;
+  }
+  .vs-otp-box {
+    width: 40px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .vs-otp-row {
+    gap: 6px;
+  }
+  .vs-otp-box {
+    width: 34px;
+    height: 44px;
+    font-size: 1.05rem;
+  }
+}

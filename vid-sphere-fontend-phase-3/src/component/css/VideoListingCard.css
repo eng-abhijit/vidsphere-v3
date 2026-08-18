@@ -1,0 +1,276 @@
+/* VideoListingCard.css ---------------------------------------------------- */
+
+.vl-video-listing-container {
+  flex-grow: 1;
+  padding: 8px 24px 24px;
+  background-color: var(--vs-bg, #0f0f0f);
+  overflow-y: auto;
+  height: calc(100vh - var(--vs-header-h, 64px));
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- Grid ---------- */
+.vl-video-listing {
+  list-style: none;
+  display: grid;
+  gap: 20px 20px;                /* consistent gap */
+  padding: 0;
+  margin: 0;
+
+  /* Default mobile: 1 column */
+  grid-template-columns: 1fr;
+}
+
+/* ---------- Card ---------- */
+.vl-video-listing-card {
+  background-color: var(--vs-surface, #161616);
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.07));
+  border-radius: var(--vs-radius-md, 12px);
+  overflow: hidden;
+  cursor: pointer;
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.vl-video-listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  border-color: rgba(162, 89, 255, 0.35);
+}
+
+/* ---------- Thumbnail ---------- */
+.vl-video-thumbnail {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;           /* 16:9 */
+  background: #000;
+}
+.vl-video-thumbnail img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vl-video-length {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  padding: 3px 8px;
+  font-size: .75rem;
+  font-weight: 700;
+  border-radius: 6px;
+  user-select: none;
+}
+
+/* ---------- Info ---------- */
+.vl-video-info {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.vl-video-title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--vs-text, #fff);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vl-video-details {
+  font-size: .84rem;
+  color: var(--vs-text-dim, #ccc);
+  margin: -1px;
+}
+
+/* Channel row */
+.vl-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1px;
+}
+
+.vl-channel-link{
+  text-decoration: none;
+  color: white;
+}
+.vl-channel-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+
+}
+.vl-video-channel {
+  font-size: .86rem;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Infinite scroll sentinel - stays out of flow visually, just gives the
+   IntersectionObserver something to watch near the bottom of the page */
+.vl-scroll-sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.vl-no-more-videos {
+  text-align: center;
+  color: #888;
+  font-size: 0.95rem;
+  padding: 20px;
+}
+
+.vl-error-message {
+  background: rgba(255, 80, 80, 0.15);
+  color: #ff6b6b;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 16px 8px;
+  border: 1px solid rgba(255, 80, 80, 0.3);
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* Mobile – 1 column */
+@media (max-width: 767px) {
+  .vl-video-listing-container {
+    padding: 8px 14px 20px;
+  }
+  .vl-video-listing {
+    gap: 16px;
+  }
+  .vl-video-info { padding: 8px; }
+  .vl-video-title { font-size: 0.98rem; }
+}
+
+/* Tablet – 2 columns (most tablets), 3 columns on wider tablets */
+@media (min-width: 768px) {
+  .vl-video-listing {
+    grid-template-columns: repeat(2, 1fr);   /* default tablet = 2 */
+  }
+}
+@media (min-width: 960px) {
+  .vl-video-listing {
+    grid-template-columns: repeat(3, 1fr);   /* bigger tablets/ipad pro = 3 */
+  }
+}
+
+/* Desktop – exactly 4 columns */
+@media (min-width: 1200px) {
+  .vl-video-listing {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Large desktop (optional – you can keep 4 or go 5+) */
+@media (min-width: 1600px) {
+  .vl-video-listing {
+    grid-template-columns: repeat(5, 1fr);   /* optional – remove if you want max 4 */
+  }
+}
+
+.vl-section-title {
+  font-size: 1.3rem;
+  color: var(--vs-text, #fff);
+  letter-spacing: -0.01em;
+  margin: 16px 0 18px;
+  font-weight: 700;
+}
+
+.vl-empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  padding: 40px 20px;
+}
+
+.vl-empty-message {
+  font-size: 1.15rem;
+  color: var(--vs-text-dim, #aaa);
+  text-align: center;
+  background: var(--vs-surface, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--vs-border, rgba(255, 255, 255, 0.08));
+  padding: 24px 40px;
+  border-radius: var(--vs-radius-lg, 12px);
+  max-width: 500px;
+}
+
+/* ========== SKELETON LOADING ========== */
+.vl-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+}
+.vl-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.09),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: vlShimmer 1.6s ease-in-out infinite;
+}
+@keyframes vlShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.vl-skeleton-card {
+  cursor: default;
+}
+.vl-skeleton-thumb {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+.vl-skeleton-line {
+  height: 12px;
+}
+.vl-skeleton-title {
+  width: 92%;
+  height: 15px;
+}
+.vl-skeleton-title.short {
+  width: 62%;
+}
+.vl-skeleton-meta {
+  width: 46%;
+}
+.vl-skeleton-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.vl-skeleton-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.vl-skeleton-channel-name {
+  width: 40%;
+}
